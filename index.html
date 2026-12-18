@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4b2e22">
+  <title>كوكيز كلاسك | Cookies Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🍪</span><span><b id="brandName">كوكيز كلاسك</b><small>COOKIES CLASSIC</small></span></a>
+    <button class="cart-pill" id="openCart">🛒 السلة <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">BAKED WITH LOVE</span>
+        <h1 id="heroTitle">لحظات حلوة<br><em>تبدأ من هنا</em></h1>
+        <p id="heroSubtitle">كوكيز طازج وحلى يضيف لمسة سعادة ليومك.</p>
+        <a href="#menu" class="primary-btn">تصفح المنيو <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="كوكيز"><div class="cookie">🍪</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="hero-tag">Fresh<br> &amp; Tasty</span></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading"><div><span class="eyebrow">OUR MENU</span><h2>منيو <em>الحلا</em></h2></div><p>اختَر اللي يعجبك، والباقي علينا 🤎</p></div>
+      <div id="categories" class="categories"></div>
+      <div id="products" class="products"><div class="loading">جاري تحميل المنيو...</div></div>
+    </section>
+    <section class="note"><span>🤎</span><div><b>طازج بكل حب</b><p>نجهّز طلبك بعناية عشان توصلك أحلى تجربة.</p></div></section>
+  </main>
+
+  <footer><b>كوكيز كلاسك</b><span>صُنع بحب • © <span id="year"></span></span><button id="adminOpen" class="admin-link">إدارة المتجر</button></footer>
+
+  <div class="overlay" id="cartOverlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h3>سلة مشترياتك</h3><button class="icon-btn" data-close="cartOverlay">✕</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom"><div class="total-line"><span>الإجمالي</span><b id="cartTotal">0 ر.س</b></div><label>اسمك<input id="customerName" placeholder="اكتب اسمك"></label><label>ملاحظات الطلب<textarea id="orderNotes" placeholder="مثلاً: بدون مكسرات (اختياري)"></textarea></label><button id="checkout" class="primary-btn full">إرسال الطلب عبر واتساب</button><small class="muted">سيتم فتح واتساب برسالة تحتوي تفاصيل طلبك.</small></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="adminOverlay">
+    <section class="admin-modal">
+      <div class="drawer-head"><div><span class="eyebrow">CONTROL PANEL</span><h3>إدارة كوكيز كلاسك</h3></div><button class="icon-btn" data-close="adminOverlay">✕</button></div>
+      <div id="adminLogin">
+        <p class="muted">أدخل كلمة مرور الإدارة للمتابعة.</p>
+        <label>كلمة مرور الإدارة<input type="password" id="adminPassword" placeholder="كلمة المرور"></label>
+        <button id="adminLoginBtn" class="primary-btn full">دخول</button>
+        <p id="loginMsg" class="message"></p>
+      </div>
+      <div id="adminPanel" hidden>
+        <div class="tabs"><button class="tab active" data-tab="manage">المنتجات</button><button class="tab" data-tab="settings">إعدادات المنيو</button><button class="tab" data-tab="orders">الطلبات</button></div>
+        <div id="tab-manage" class="tab-content">
+          <form id="productForm" class="form-grid">
+            <input type="hidden" id="productId">
+            <label>اسم المنتج<input id="pName" required placeholder="كوكيز شوكولاتة"></label>
+            <label>السعر (ر.س)<input id="pPrice" type="number" min="0" step="0.5" required></label>
+            <label>القسم<input id="pCategory" required placeholder="كوكيز"></label>
+            <label>صورة المنتج<input id="pImage" type="file" accept="image/*"></label>
+            <label class="wide">الوصف<input id="pDescription" placeholder="وصف مختصر للمنتج"></label>
+            <label class="check"><input id="pAvailable" type="checkbox" checked> متوفر للطلب</label>
+            <button class="primary-btn" type="submit">حفظ المنتج</button><button class="secondary-btn" type="button" id="resetProduct">تفريغ الحقول</button>
+          </form>
+          <div id="adminProducts" class="admin-list"></div>
+        </div>
+        <div id="tab-settings" class="tab-content" hidden>
+          <form id="settingsForm" class="form-grid">
+            <label>اسم المتجر<input id="sName"></label><label>رقم واتساب مع مفتاح الدولة<input id="sPhone" placeholder="9665XXXXXXXX"></label>
+            <label>عنوان الواجهة<input id="sTitle"></label><label>وصف الواجهة<input id="sSubtitle"></label>
+            <label class="wide">لون المتجر<input id="sColor" type="color" value="#6a4330"></label>
+            <button class="primary-btn" type="submit">حفظ الإعدادات</button>
+          </form>
+          <p class="muted">اكتب رقم واتساب بصيغة دولية من دون + أو مسافات، مثال: 9665XXXXXXXX.</p>
+        </div>
+        <div id="tab-orders" class="tab-content" hidden><div id="ordersList" class="admin-list"></div></div>
+        <div class="admin-actions"><button id="adminLogout" class="secondary-btn">تسجيل الخروج</button></div>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
